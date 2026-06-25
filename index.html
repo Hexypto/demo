@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Furpetual - Pet Store, Spa & Jacuzzi | Built Different</title>
+  <meta name="description" content="Furpetual is the aesthetic pet store, spa, and jacuzzi that ate and left no crumbs. Lowkey the best grooming, bubbles, and drip for your main character pet.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Fredoka:wght@500;700&family=Outfit:wght@500;700&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+
+  <style>
+    /* DESIGN SYSTEM & TOKENS */
+    :root {
+      --bg-color: #14100e; /* Deep Warm Mocha Black */
+      --bg-grid: rgba(248, 154, 28, 0.025); /* Subtle warm dot coordinates */
+      --card-bg: rgba(26, 21, 18, 0.55);   /* Warm wood chocolate glass */
+      --card-border: rgba(255, 255, 255, 0.04);
+      --text-primary: #f8f6f2;             /* Soft Warm Cream */
+      --text-secondary: #b5ad9e;           /* Warm Sand Slate */
+      
+      /* Logo-Matched Brand Colors */
+      --brand-blue: #0b5cd5;     /* Logo Royal Blue */
+      --brand-orange: #f89a1c;   /* Logo Warm Orange */
+      --brand-yellow: #fbc02d;   /* Accent yellow */
+      
+      /* Typography */
+      --font-display: 'Bricolage Grotesque', sans-serif;
+      --font-header: 'Outfit', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-accent: 'Fredoka', sans-serif;
+    }
+
+    /* GLOBAL STYLES */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      /* Soft warm dotted background */
+      background-image: radial-gradient(var(--bg-grid) 1.5px, transparent 1.5px);
+      background-size: 40px 40px;
+      cursor: none; /* Custom cursor */
+    }
+
+    /* SVG Grain Noise Overlay */
+    .noise-svg {
+      position: fixed;
+      width: 0;
+      height: 0;
+      pointer-events: none;
+    }
+
+    .noise-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      opacity: 0.025;
+      pointer-events: none;
+      z-index: 9999;
+      filter: url(#noiseFilter);
+    }
+
+    /* CUSTOM CURSOR */
+    .custom-cursor {
+      position: fixed;
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--brand-blue);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 10000;
+      transform: translate(-50%, -50%);
+      transition: width 0.2s ease, height 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .custom-cursor-dot {
+      position: fixed;
+      width: 20px;
+      height: 20px;
+      background-color: transparent;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 10001;
+      transform: translate(-50%, -50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    .custom-cursor.hovering {
+      width: 80px;
+      height: 80px;
+      background-color: var(--brand-orange);
+      border-color: var(--brand-orange);
+      mix-blend-mode: normal;
+    }
+
+    .custom-cursor::after {
+      content: attr(data-text);
+      color: #fff;
+      font-family: var(--font-accent);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: none;
+    }
+
+    .custom-cursor.hovering::after {
+      display: block;
+    }
+
+    /* PET FLOATING ELEMENTS */
+    .pet-float {
+      position: absolute;
+      font-size: 2.2rem;
+      opacity: 0.08;
+      pointer-events: none;
+      z-index: 1;
+      animation: float-opposite 7s ease-in-out infinite;
+    }
+
+    /* TYPOGRAPHY UTILITIES */
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      line-height: 0.9;
+    }
+
+    .lowercase-header {
+      font-family: var(--font-header);
+      text-transform: lowercase;
+      font-size: 2.2rem;
+      color: var(--brand-blue);
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.5px;
+    }
+
+    .accent-marker {
+      font-family: var(--font-accent);
+      color: var(--brand-orange);
+      font-size: 1.5rem;
+      display: inline-block;
+    }
+
+    /* FLOATING & TILTED KEYFRAMES */
+    @keyframes float {
+      0% { transform: translateY(0px) rotate(2deg); }
+      50% { transform: translateY(-12px) rotate(-2deg); }
+      100% { transform: translateY(0px) rotate(2deg); }
+    }
+
+    @keyframes float-opposite {
+      0% { transform: translateY(0px) rotate(-3deg); }
+      50% { transform: translateY(10px) rotate(3deg); }
+      100% { transform: translateY(0px) rotate(-3deg); }
+    }
+
+    @keyframes spin-slow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* BADGES */
+    .floating-badge {
+      position: absolute;
+      padding: 0.5rem 1.1rem;
+      font-family: var(--font-header);
+      font-weight: 500;
+      font-size: 0.85rem;
+      border-radius: 8px;
+      z-index: 10;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      animation: float 4s ease-in-out infinite;
+      backdrop-filter: blur(8px);
+    }
+
+    .badge-lime {
+      background-color: rgba(11, 92, 213, 0.08);
+      color: var(--brand-blue);
+      border: 1px solid rgba(11, 92, 213, 0.25);
+    }
+
+    .badge-pink {
+      background-color: rgba(248, 154, 28, 0.08);
+      color: var(--brand-orange);
+      border: 1px solid rgba(248, 154, 28, 0.25);
+    }
+
+    header {
+      position: absolute;
+      top: 1.2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      max-width: 820px;
+      height: 95px;
+      padding: 0 2.5rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 3rem;
+      z-index: 100;
+      background-color: #ffffff;
+      border-radius: 100px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+    }
+
+    .nav-logo {
+      height: 85px;
+      object-fit: contain;
+      transition: transform 0.3s ease;
+    }
+
+    .nav-logo:hover {
+      transform: scale(1.04);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    nav a {
+      font-family: var(--font-header);
+      font-size: 1rem;
+      color: #222430;
+      text-decoration: none;
+      padding: 0.4rem 0.9rem;
+      border-bottom: 2px solid transparent;
+      transition: all 0.25s ease;
+      display: inline-block;
+    }
+
+    nav a:hover {
+      color: var(--brand-blue);
+      border-bottom-color: var(--brand-blue);
+    }
+
+    /* HERO SECTION */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 9.5rem 4rem 4rem 4rem;
+      overflow: hidden;
+    }
+
+    .hero-container {
+      width: 100%;
+      max-width: 1300px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      align-items: center;
+      gap: 4rem;
+      z-index: 5;
+    }
+
+    .hero-content {
+      position: relative;
+    }
+
+    .hero-giving-tag {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .hero-title {
+      font-size: clamp(2.5rem, 6.5vw, 5.5rem);
+      line-height: 0.85;
+      font-weight: 800;
+      color: var(--text-primary);
+      transform: rotate(-2deg);
+      margin-bottom: 2rem;
+      padding: 0.1em 0.25em;
+      margin-left: -0.25em;
+    }
+
+    .hero-title span.neon-glow {
+      color: var(--brand-blue);
+      display: inline-block;
+      transform: rotate(2deg);
+      padding: 0 0.1em;
+    }
+
+    .hero-title span.stroke-text {
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--text-primary);
+    }
+
+    .hero-subline {
+      font-size: 1.25rem;
+      color: var(--text-secondary);
+      max-width: 520px;
+      line-height: 1.5;
+      margin-bottom: 3rem;
+      transform: rotate(1deg);
+    }
+
+    .hero-cta-btn {
+      position: relative;
+      font-family: var(--font-header);
+      font-weight: 700;
+      font-size: 1.25rem;
+      padding: 1rem 2.2rem;
+      background-color: var(--brand-orange);
+      color: white;
+      border: 2px solid white;
+      border-radius: 4px;
+      cursor: none;
+      box-shadow: 5px 5px 0px #000;
+      transform: rotate(-2deg);
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero-cta-btn:hover {
+      transform: rotate(1deg) translate(-2px, -2px);
+      box-shadow: 7px 7px 0px #000;
+      background-color: var(--brand-blue);
+      border-color: var(--brand-blue);
+    }
+
+    .hero-cta-btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 0px 0px 0px #000;
+    }
+
+    /* Hero Collage/Visual */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-blob-bg {
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, rgba(11, 92, 213, 0.15) 0%, rgba(248, 154, 28, 0.05) 70%);
+      border-radius: 60% 40% 70% 30% / 30% 70% 40% 60%;
+      z-index: 1;
+      animation: spin-slow 25s linear infinite;
+    }
+
+    .hero-card {
+      position: relative;
+      z-index: 2;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      padding: 1.2rem;
+      border-radius: 20px;
+      backdrop-filter: blur(16px);
+      width: 360px;
+      transform: rotate(5deg);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .hero-card:hover {
+      transform: rotate(-2deg) scale(1.02);
+    }
+
+    .hero-card-img-wrapper {
+      width: 100%;
+      height: 330px;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .hero-card-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .hero-card:hover .hero-card-img-wrapper img {
+      transform: scale(1.05);
+    }
+
+    .hero-card-label {
+      font-family: var(--font-header);
+      font-size: 1.1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .hero-card-label span {
+      color: var(--brand-blue);
+      font-weight: 700;
+    }
+
+    /* TICKER MARQUEE */
+    .ticker-wrapper {
+      position: relative;
+      z-index: 10;
+      margin: -1.5rem 0;
+      transform: rotate(-2deg);
+      overflow: hidden;
+      width: 100vw;
+    }
+
+    .ticker-wrapper-reverse {
+      transform: rotate(1deg);
+      margin-top: 1rem;
+    }
+
+    .ticker-row {
+      display: flex;
+      white-space: nowrap;
+      padding: 0.6rem 0;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.4rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .bg-lime {
+      background-color: transparent;
+      color: var(--brand-blue);
+      border-top: 1px solid rgba(11, 92, 213, 0.15);
+      border-bottom: 1px solid rgba(11, 92, 213, 0.15);
+    }
+
+    .bg-pink {
+      background-color: transparent;
+      color: var(--brand-orange);
+      border-top: 1px solid rgba(248, 154, 28, 0.15);
+      border-bottom: 1px solid rgba(248, 154, 28, 0.15);
+    }
+
+    .ticker-content {
+      display: inline-block;
+      animation: marquee 30s linear infinite;
+    }
+
+    .ticker-row-reverse .ticker-content {
+      animation: marquee-reverse 30s linear infinite;
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @keyframes marquee-reverse {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0%); }
+    }
+
+    /* ABOUT / VIBE SECTION */
+    #vibe {
+      padding: 10rem 4rem 6rem 4rem;
+      max-width: 1300px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .vibe-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .vibe-content {
+      transform: rotate(1deg);
+      position: relative;
+    }
+
+    .vibe-title {
+      font-size: 4.5rem;
+      margin-bottom: 2rem;
+      line-height: 0.9;
+    }
+
+    .vibe-text {
+      font-size: 1.15rem;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+    }
+
+    .vibe-quote {
+      font-family: var(--font-accent);
+      color: var(--brand-blue);
+      font-size: 2rem;
+      line-height: 1.2;
+      transform: rotate(-1deg);
+      margin-top: 2rem;
+    }
+
+    .vibe-visual {
+      position: relative;
+    }
+
+    .vibe-image-card {
+      position: relative;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      padding: 1rem;
+      border-radius: 20px;
+      transform: rotate(-4deg);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      z-index: 2;
+      transition: transform 0.4s ease;
+    }
+
+    .vibe-image-card:hover {
+      transform: rotate(1deg) scale(1.01);
+    }
+
+    .vibe-image-card img {
+      width: 100%;
+      height: 450px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    /* FEATURES / BENTO GRID */
+    #bento {
+      padding: 6rem 4rem;
+      max-width: 1300px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-auto-rows: minmax(180px, auto);
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .bento-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 2.2rem;
+      position: relative;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.2);
+    }
+
+    .bento-card:hover {
+      border-color: rgba(255,255,255,0.08);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    }
+
+    .bento-card h3 {
+      font-family: var(--font-header);
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .bento-card p {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      line-height: 1.5;
+    }
+
+    /* Bento Placements */
+    .card-1 {
+      grid-column: span 7;
+      grid-row: span 2;
+      transform: rotate(-1deg);
+    }
+
+    .card-2 {
+      grid-column: span 5;
+      grid-row: span 2;
+      transform: rotate(1.5deg);
+      background: radial-gradient(circle at bottom right, rgba(11, 92, 213, 0.06) 0%, var(--card-bg) 70%);
+    }
+
+    .card-3 {
+      grid-column: span 5;
+      grid-row: span 2;
+      transform: rotate(-1.5deg);
+      background: radial-gradient(circle at bottom left, rgba(248, 154, 28, 0.05) 0%, var(--card-bg) 70%);
+    }
+
+    /* THE CHAOTIC CARD */
+    .card-4.chaos-card {
+      grid-column: span 7;
+      grid-row: span 2;
+      transform: rotate(2deg);
+      background: radial-gradient(circle at top right, rgba(11, 92, 213, 0.05) 0%, rgba(248, 154, 28, 0.05) 50%, var(--card-bg) 100%);
+      border: 1px solid rgba(248, 154, 28, 0.2);
+      overflow: hidden;
+      transform-style: preserve-3d;
+      perspective: 1000px;
+    }
+
+    .chaos-badge {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: var(--brand-orange);
+      color: #fff;
+      font-family: var(--font-header);
+      font-weight: 700;
+      padding: 0.3rem 0.8rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      transform: rotate(6deg);
+      z-index: 10;
+    }
+
+    .chaos-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 1.5rem;
+      align-items: center;
+      height: 100%;
+    }
+
+    .chaos-img-container {
+      width: 100%;
+      height: 250px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(248, 154, 28, 0.15);
+      box-shadow: 0 10px 25px rgba(248, 154, 28, 0.1);
+      transform: rotate(-2deg);
+      transition: transform 0.3s ease;
+    }
+
+    .chaos-img-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Bento Details List */
+    .bento-list {
+      list-style: none;
+      margin-top: 1.2rem;
+    }
+
+    .bento-list li {
+      font-size: 1rem;
+      margin-bottom: 0.7rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-secondary);
+    }
+
+    .bento-list li::before {
+      content: "✓";
+      color: var(--brand-blue);
+      font-weight: bold;
+    }
+
+    .card-3 .bento-list li::before {
+      content: "✓";
+      color: var(--brand-orange);
+    }
+
+    /* TESTIMONIALS / SOCIAL PROOF */
+    #testimonials {
+      padding: 8rem 4rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .testimonials-container {
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+      margin-top: 4rem;
+    }
+
+    .bubble-wrapper {
+      display: flex;
+      width: 100%;
+      position: relative;
+    }
+
+    .bubble-wrapper.left-align {
+      justify-content: flex-start;
+    }
+
+    .bubble-wrapper.right-align {
+      justify-content: flex-end;
+    }
+
+    .speech-bubble {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      padding: 2.2rem;
+      border-radius: 20px;
+      max-width: 620px;
+      position: relative;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+      transition: transform 0.3s ease;
+    }
+
+    .bubble-wrapper.left-align .speech-bubble {
+      border-bottom-left-radius: 4px;
+      transform: rotate(-1.5deg);
+      border-left: 3px solid var(--brand-blue);
+    }
+
+    .bubble-wrapper.right-align .speech-bubble {
+      border-bottom-right-radius: 4px;
+      transform: rotate(1deg);
+      border-right: 3px solid var(--brand-orange);
+    }
+
+    .bubble-wrapper.left-align .speech-bubble:hover {
+      transform: rotate(0.5deg) scale(1.01);
+    }
+
+    .bubble-wrapper.right-align .speech-bubble:hover {
+      transform: rotate(-0.5deg) scale(1.01);
+    }
+
+    .speech-text {
+      font-size: 1.15rem;
+      line-height: 1.5;
+      font-style: italic;
+      margin-bottom: 1.2rem;
+      color: var(--text-primary);
+    }
+
+    .speech-author {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .author-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(11, 92, 213, 0.1);
+      color: var(--brand-blue);
+      font-family: var(--font-header);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      border: 1px solid rgba(11, 92, 213, 0.2);
+    }
+
+    .bubble-wrapper.right-align .author-avatar {
+      background: rgba(248, 154, 28, 0.1);
+      color: var(--brand-orange);
+      border: 1px solid rgba(248, 154, 28, 0.2);
+    }
+
+    .author-info h4 {
+      font-family: var(--font-header);
+      font-size: 1rem;
+    }
+
+    .author-info p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* Drifting Avatars Background */
+    .drifting-pet {
+      position: absolute;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      border: 1px solid rgba(11, 92, 213, 0.2);
+      background-size: cover;
+      background-position: center;
+      z-index: 1;
+      opacity: 0.15;
+      pointer-events: none;
+    }
+
+    .drift-1 {
+      top: 5%;
+      right: 12%;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .drift-2 {
+      bottom: 15%;
+      left: 8%;
+      animation: float-opposite 5s ease-in-out infinite;
+      border-color: rgba(248, 154, 28, 0.2);
+    }
+
+    /* CTA SECTION */
+    #cta {
+      padding: 6rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-box {
+      max-width: 1100px;
+      margin: 0 auto;
+      background: rgba(14, 16, 26, 0.4);
+      border: 1px solid rgba(11, 92, 213, 0.2);
+      border-radius: 30px;
+      padding: 5rem 4rem;
+      text-align: center;
+      position: relative;
+      z-index: 5;
+      transform: rotate(-0.5deg);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+      overflow: hidden;
+      backdrop-filter: blur(20px);
+    }
+
+    .cta-title {
+      font-size: 4.5rem;
+      line-height: 0.9;
+      margin-bottom: 1.5rem;
+    }
+
+    .cta-title span {
+      color: var(--brand-orange);
+    }
+
+    .cta-subtitle {
+      font-size: 1.25rem;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto 3rem auto;
+      line-height: 1.5;
+    }
+
+    .cta-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .cta-btn-primary {
+      font-family: var(--font-header);
+      font-size: 1.25rem;
+      font-weight: 700;
+      padding: 1rem 2.5rem;
+      background-color: var(--brand-blue);
+      color: #fff;
+      border: 2px solid var(--brand-blue);
+      border-radius: 6px;
+      cursor: none;
+      box-shadow: 4px 4px 0px #000;
+      transform: rotate(1deg);
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .cta-btn-primary:hover {
+      transform: rotate(-1deg) translate(-2px, -2px);
+      box-shadow: 6px 6px 0px #000;
+      background-color: #fff;
+      color: #000;
+      border-color: #fff;
+    }
+
+    .cta-btn-secondary {
+      font-family: var(--font-header);
+      font-size: 1.25rem;
+      font-weight: 700;
+      padding: 1rem 2.5rem;
+      background-color: transparent;
+      color: #fff;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      border-radius: 6px;
+      cursor: none;
+      box-shadow: 4px 4px 0px rgba(255, 255, 255, 0.1);
+      transform: rotate(-1deg);
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .cta-btn-secondary:hover {
+      transform: rotate(2deg) translate(-2px, -2px);
+      box-shadow: 6px 6px 0px var(--brand-orange);
+      border-color: var(--brand-orange);
+      color: var(--brand-orange);
+    }
+
+    .cta-contact-info {
+      margin-top: 3.5rem;
+      font-family: var(--font-header);
+      font-size: 1.1rem;
+      color: var(--text-primary);
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .cta-contact-info a {
+      color: var(--brand-blue);
+      text-decoration: none;
+      border-bottom: 1.5px dashed var(--brand-blue);
+      transition: color 0.3s;
+    }
+
+    .cta-contact-info a:hover {
+      color: var(--brand-orange);
+      border-bottom-color: var(--brand-orange);
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 5rem 4rem 3rem 4rem;
+      border-top: 1px solid rgba(255,255,255,0.03);
+      position: relative;
+    }
+
+    .footer-container {
+      max-width: 1300px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 3rem;
+    }
+
+    .footer-brand {
+      transform: rotate(-1deg);
+    }
+
+    .footer-brand h4 {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-brand p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 3rem;
+    }
+
+    .footer-column {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .footer-column a {
+      font-family: var(--font-header);
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      text-decoration: none;
+      text-transform: lowercase;
+      transition: color 0.3s;
+    }
+
+    .footer-column a:hover {
+      color: var(--brand-blue);
+    }
+
+    .footer-copy {
+      width: 100%;
+      margin-top: 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      text-transform: lowercase;
+      border-top: 1px solid rgba(255,255,255,0.03);
+      padding-top: 2rem;
+    }
+
+    /* MOBILE RESPONSIVE STYLES */
+    @media (max-width: 1024px) {
+      .hero-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 4rem;
+      }
+
+      .hero-title {
+        font-size: clamp(2.2rem, 7vw, 4rem);
+        padding: 0.1em 0.2em;
+        margin-left: 0;
+      }
+
+      .hero-subline {
+        margin: 0 auto 2.5rem auto;
+      }
+
+      .hero-visual {
+        margin-top: 1.5rem;
+      }
+
+      .vibe-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      .vibe-image-card img {
+        height: 380px;
+      }
+
+      .bento-grid {
+        grid-template-columns: 1fr;
+        grid-auto-rows: auto;
+      }
+
+      .bento-card {
+        grid-column: span 12 !important;
+        grid-row: span 1 !important;
+        transform: none !important;
+      }
+
+      .chaos-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      .chaos-img-container {
+        height: 240px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      /* Force horizontal containment */
+      html, body {
+        overflow-x: hidden;
+        position: relative;
+        width: 100%;
+      }
+
+      /* Hide touch lag components and decorative clutter */
+      .custom-cursor,
+      .custom-cursor-dot,
+      .floating-badge,
+      .pet-float,
+      .drifting-pet {
+        display: none !important;
+      }
+      body {
+        cursor: auto !important;
+      }
+
+      /* Reset rotations on mobile cards/sections to avoid viewport clipping and horizontal scrolling */
+      .hero-card,
+      .vibe-image-card,
+      .bento-card,
+      .chaos-card,
+      .speech-bubble,
+      .cta-box,
+      .vibe-content,
+      .footer-brand {
+        transform: none !important;
+      }
+
+      header {
+        position: absolute;
+        top: 1rem;
+        padding: 0.8rem 1rem;
+        flex-direction: column;
+        gap: 0.6rem;
+        border-radius: 16px;
+        width: 94%;
+        max-width: 380px;
+        height: auto;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      .nav-logo {
+        height: 70px;
+      }
+
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.3rem 0.5rem;
+      }
+
+      nav a {
+        font-size: 0.85rem !important;
+        padding: 0.2rem 0.4rem !important;
+      }
+
+      #hero {
+        padding: 10.5rem 1.25rem 3rem 1.25rem;
+        min-height: auto;
+      }
+
+      #vibe, #bento, #testimonials, #cta {
+        padding: 4rem 1.25rem;
+      }
+
+      .hero-title {
+        font-size: clamp(1.8rem, 8vw, 2.5rem);
+        transform: none !important;
+        padding: 0 !important;
+        margin-left: 0 !important;
+      }
+
+      .hero-title span {
+        display: inline !important;
+        transform: none !important;
+        padding: 0 !important;
+      }
+
+      .hero-subline {
+        font-size: 1.1rem;
+        line-height: 1.4;
+        transform: none !important;
+        max-width: 100% !important;
+      }
+
+      .hero-cta-btn {
+        transform: none !important;
+        box-shadow: 4px 4px 0px #000 !important;
+      }
+
+      .hero-card {
+        width: 100%;
+        max-width: 320px;
+        padding: 1rem !important;
+      }
+      .hero-card-img-wrapper {
+        height: 280px;
+      }
+
+      .vibe-title, .cta-title {
+        font-size: 2.2rem;
+        line-height: 1;
+      }
+      .vibe-text {
+        font-size: 1.05rem;
+      }
+
+      .vibe-image-card {
+        padding: 0.8rem !important;
+        border-radius: 16px !important;
+      }
+      .vibe-image-card img {
+        height: 300px;
+      }
+
+      .bento-grid {
+        gap: 1.5rem;
+        margin-top: 2rem;
+      }
+      .bento-card {
+        padding: 1.5rem !important;
+        border-radius: 20px !important;
+      }
+      .bento-card h3 {
+        font-size: 1.5rem;
+      }
+      .chaos-img-container {
+        height: 200px;
+        border-radius: 12px;
+      }
+
+      .speech-bubble {
+        padding: 1.5rem !important;
+        border-radius: 16px !important;
+      }
+      .speech-text {
+        font-size: 1.1rem;
+      }
+
+      .cta-box {
+        padding: 3rem 1.2rem;
+        border-radius: 24px !important;
+      }
+      .cta-title {
+        font-size: 2.2rem;
+      }
+      .cta-buttons {
+        flex-direction: column;
+        gap: 1rem;
+        width: 100%;
+        align-items: center;
+      }
+      .cta-btn-primary, .cta-btn-secondary {
+        width: 100%;
+        max-width: 280px;
+        text-align: center;
+        font-size: 1.1rem;
+        padding: 0.8rem 1.5rem;
+      }
+      .cta-contact-info {
+        flex-direction: column;
+        gap: 1rem;
+        margin-top: 2.5rem;
+        font-size: 1rem;
+      }
+
+      .footer-container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2.5rem;
+      }
+
+      .footer-links {
+        flex-wrap: wrap;
+        gap: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SVG noise structure -->
+  <svg class="noise-svg">
+    <filter id="noiseFilter">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/>
+    </filter>
+  </svg>
+  
+  <!-- Noise Overlay layer -->
+  <div class="noise-overlay"></div>
+
+  <!-- Custom cursor elements -->
+  <div class="custom-cursor"></div>
+  <div class="custom-cursor-dot"></div>
+
+  <!-- FLOATING PET DECORATIONS -->
+  <div class="pet-float" style="top: 25%; left: 3%; animation-delay: 0.5s;">🐾</div>
+  <div class="pet-float" style="top: 48%; right: 4%; animation-delay: 1.5s;">🦴</div>
+  <div class="pet-float" style="top: 75%; left: 5%; animation-delay: 2.2s;">🫧</div>
+  <div class="pet-float" style="top: 88%; right: 6%; animation-delay: 3.5s;">🧶</div>
+
+  <!-- FLOATING BADGES (Drifting outside containers) -->
+  <div class="floating-badge badge-lime" style="top: 15%; left: 8%; animation-delay: 0.5s;" data-cursor="vibes 💅">no cap fr fr</div>
+  <div class="floating-badge badge-pink" style="top: 25%; right: 5%; animation-delay: 1.2s;" data-cursor="serve 🔥">slay bestie</div>
+  <div class="floating-badge badge-lime" style="bottom: 30%; right: 12%; animation-delay: 2.1s;" data-cursor="warm af 🛁">jacuzzi vibes</div>
+
+  <!-- HEADER -->
+  <header>
+    <a href="#hero" data-cursor="boop 🐾">
+      <img src="logo.png" alt="Furpetual Logo" class="nav-logo">
+    </a>
+    <nav>
+      <a href="#hero" data-cursor="cozy 🏠">home</a>
+      <a href="#vibe" data-cursor="vibes ✨">vibe</a>
+      <a href="#bento" data-cursor="spa catalog 🧼">services</a>
+      <a href="#testimonials" data-cursor="barking 🗣️">bark</a>
+      <a href="#cta" data-cursor="snuggle 📅">book</a>
+    </nav>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="hero">
+    <div class="hero-container">
+      <div class="hero-content">
+        <span class="hero-giving-tag">this is giving luxury pet energy</span>
+        <h1 class="hero-title">
+          FURPETUAL IS <br>
+          <span class="stroke-text">LOWKEY</span> <br>
+          <span class="neon-glow">BUILT DIFFERENT</span>
+        </h1>
+        <p class="hero-subline">
+          The ultimate premium pet boutique, spa, and Jacuzzi that ate and left no crumbs. No mid haircuts. No boring bath days. Just elite glow-ups.
+        </p>
+        <a href="#cta" class="hero-cta-btn" data-cursor="glow up ✨">
+          book a spa day ✨
+        </a>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-blob-bg"></div>
+        <div class="hero-card" data-cursor="pampered 🐶">
+          <div class="hero-card-img-wrapper">
+            <img src="store_shih_tzu.png" alt="Happy customer getting spa service">
+          </div>
+          <div class="hero-card-label">
+            <span>Furpetual Salon & Spa</span>
+            <p>10/10 vibe</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER MARQUEE 1 -->
+  <div class="ticker-wrapper">
+    <div class="ticker-row bg-lime">
+      <div class="ticker-content">
+        lowkey the best ever 🐾 no thoughts just vibes 🫧 we ate and left no crumbs 🦴 grooming hits different ✂️ your dog but fluffy as heck 🐩 certified main character behavior 🐕 lowkey the best ever 🐾 no thoughts just vibes 🫧 we ate and left no crumbs 🦴 grooming hits different ✂️ your dog but fluffy as heck 🐩 certified main character behavior 🐕
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT / VIBE SECTION -->
+  <section id="vibe">
+    <div class="vibe-grid">
+      <div class="vibe-content">
+        <span class="lowercase-header">the tea on us ☕</span>
+        <h2 class="vibe-title">not your average <br><span class="accent-marker">pet grooming spot</span></h2>
+        <p class="vibe-text">
+          We aren't here to give your pet a basic wash. We are full-on resetting their aesthetic presence. From luxury jacuzzi bubble baths to designer drip harnesses, we handle your pet with maximum care and absolute style.
+        </p>
+        <p class="vibe-text">
+          Your pet walks in looking a little wild, and walks out ready to break the internet. That's the Furpetual guarantee, fr.
+        </p>
+        <div class="vibe-quote">
+          "our clients are the blueprint."
+        </div>
+      </div>
+
+      <div class="vibe-visual">
+        <div class="vibe-image-card" data-cursor="fluffy crew 🐩">
+          <img src="four_puppies.png" alt="Four beautifully groomed fluffy shih tzus">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER MARQUEE 2 (REVERSE) -->
+  <div class="ticker-wrapper ticker-wrapper-reverse">
+    <div class="ticker-row bg-pink ticker-row-reverse">
+      <div class="ticker-content">
+        slay bestie 💅 absolutely glowing 🫧 spa water is warm af 🛁 no cap fr fr 🦴 luxury dog life 🐩 cats are welcome too 🐱 fresh pawdicure check 🐾 slay bestie 💅 absolutely glowing 🫧 spa water is warm af 🛁 no cap fr fr 🦴 luxury dog life 🐩 cats are welcome too 🐱 fresh pawdicure check 🐾
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURES / BENTO GRID -->
+  <section id="bento">
+    <div class="lowercase-header">why we're built different</div>
+    <h2>the spa features</h2>
+    
+    <div class="bento-grid">
+      <!-- Card 1: Spa -->
+      <div class="bento-card card-1" data-cursor="fresh cuts ✂️">
+        <h3>Glow Up Spa 🧖‍♂️</h3>
+        <p>A complete full-service grooming package that gets rid of gremlin energy. Includes wash, blow dry, scissor cut, and style styling.</p>
+        <ul class="bento-list">
+          <li>immaculate de-shedding treatment</li>
+          <li>pawdicure with organic lavender balm</li>
+          <li>teeth cleaning (pearly whites fr)</li>
+        </ul>
+      </div>
+
+      <!-- Card 2: Jacuzzi -->
+      <div class="bento-card card-2" data-cursor="bubble tub 🛁">
+        <h3>Jacuzzi Chill 🛁</h3>
+        <p>The ultimate bubble relaxation. Deep cleansing micro-bubbles that soothe the skin, relieve muscle tension, and make them feel light as air.</p>
+        <ul class="bento-list">
+          <li>oatmeal mineral soak</li>
+          <li>warm water jet massage</li>
+          <li>aromatherapy (calms the nerves)</li>
+        </ul>
+      </div>
+
+      <!-- Card 3: Drip Boutique -->
+      <div class="bento-card card-3" data-cursor="drip check 🛍️">
+        <h3>Drip Boutique 🛍️</h3>
+        <p>Premium outfits and accessories so your dog or cat can walk out matching your energy. We only stock elite products, no boring stuff.</p>
+        <ul class="bento-list">
+          <li>neon aesthetic harnesses</li>
+          <li>boujee pet sunglasses</li>
+          <li>designer pet cologne</li>
+        </ul>
+      </div>
+
+      <!-- Card 4: Chaotic Card -->
+      <div class="bento-card card-4 chaos-card" data-cursor="meow meow 🐱">
+        <div class="chaos-badge">unhinged energy</div>
+        <div class="chaos-grid">
+          <div>
+            <h3>certified kitten energy</h3>
+            <p>Whether they are zooming around or chilling on a shoulder, we treat cats like royalty too. Slay.</p>
+            <p style="margin-top: 1rem; font-size: 0.85rem; font-family: var(--font-accent);">this is giving luxury kitten vibes</p>
+          </div>
+          <div class="chaos-img-container">
+            <img src="shoulder_kitten.png" alt="Tiny kitten sitting on shoulder">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="lowercase-header">what they're barking about</div>
+    <h2>the verified tea 🗣️</h2>
+
+    <!-- Drifting decorative background avatars -->
+    <div class="drifting-pet drift-1" style="background-image: url('shoulder_kitten.png');"></div>
+    <div class="drifting-pet drift-2" style="background-image: url('four_puppies.png');"></div>
+
+    <div class="testimonials-container">
+      <!-- Bubble 1 -->
+      <div class="bubble-wrapper left-align">
+        <div class="speech-bubble" data-cursor="good boy 🐶">
+          <p class="speech-text">
+            "My human took me to Furpetual and lowkey I became the alpha of the dog park. The jacuzzi water was just the right temp. 10/10 would bark again."
+          </p>
+          <div class="speech-author">
+            <div class="author-avatar">🐶</div>
+            <div class="author-info">
+              <h4>Cooper</h4>
+              <p>Golden Retriever (Certified Good Boy)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bubble 2 -->
+      <div class="bubble-wrapper right-align">
+        <div class="speech-bubble" data-cursor="purrfect 🐱">
+          <p class="speech-text">
+            "They ate and left no crumbs. The pawdicure was immaculate and my fur is literally glowing. Best nap I've had in a jacuzzi."
+          </p>
+          <div class="speech-author">
+            <div class="author-avatar">🐱</div>
+            <div class="author-info">
+              <h4>Luna</h4>
+              <p>Persian Cat (Sassy & Groomed)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bubble 3 -->
+      <div class="bubble-wrapper left-align">
+        <div class="speech-bubble" data-cursor="happy human 👤">
+          <p class="speech-text">
+            "My dog used to smell like a wet carpet. Now he smells like lavender and luxury main character energy. The shop layout is fire and the staff are amazing."
+          </p>
+          <div class="speech-author">
+            <div class="author-avatar">👤</div>
+            <div class="author-info">
+              <h4>Sarah</h4>
+              <p>Cooper's Human</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA SECTION -->
+  <section id="cta">
+    <div class="cta-box">
+      <h2 class="cta-title">get in bestie, <br><span>we're going grooming</span></h2>
+      <p class="cta-subtitle">
+        Slots fill up fast fr. Book an appointment today and give your pet the absolute premium reset they deserve.
+      </p>
+      <div class="cta-buttons">
+        <a href="tel:+918826456000" class="cta-btn-primary" data-cursor="dial us 📞">book via phone 📞</a>
+        <a href="https://www.google.com/maps/place/Furpetual+-+Pet+Store+Spa+%26+Jacuzzi+%7C+Full+Service+Grooming/@28.5029258,77.0081454,260m/data=!3m1!1e3!4m6!3m5!1s0x390d177457e1d751:0xd97c556a709d9cc0!8m2!3d28.503094!4d77.0078294!16s%2Fg%2F11ltvg003w?entry=ttu" target="_blank" class="cta-btn-secondary" data-cursor="find us 📍">find us on maps 📍</a>
+      </div>
+      
+      <div class="cta-contact-info">
+        <span>phone: <a href="tel:+918826456000">+91 88264 56000</a></span>
+        <span>location: <a href="https://www.google.com/maps/place/Furpetual+-+Pet+Store+Spa+%26+Jacuzzi+%7C+Full+Service+Grooming/@28.5029258,77.0081454,260m/data=!3m1!1e3!4m6!3m5!1s0x390d177457e1d751:0xd97c556a709d9cc0!8m2!3d28.503094!4d77.0078294!16s%2Fg%2F11ltvg003w?entry=ttu" target="_blank">sector 23, gurugram</a></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-brand">
+        <img src="logo.png" alt="Furpetual Logo" style="height: 90px; margin-bottom: 0.5rem;" data-cursor="bottom logo 🐾">
+        <p>pet store, spa & jacuzzi • lowkey built different</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-column">
+          <a href="#hero">home</a>
+          <a href="#vibe">the vibe</a>
+          <a href="#bento">spa catalog</a>
+        </div>
+        <div class="footer-column">
+          <a href="https://www.google.com/maps/place/Furpetual+-+Pet+Store+Spa+%26+Jacuzzi+%7C+Full+Service+Grooming/@28.5029258,77.0081454,260m/data=!3m1!1e3!4m6!3m5!1s0x390d177457e1d751:0xd97c556a709d9cc0!8m2!3d28.503094!4d77.0078294!16s%2Fg%2F11ltvg003w?entry=ttu" target="_blank">google maps</a>
+          <a href="#">privacy / legal stuff</a>
+          <a href="#">made with pet tears</a>
+        </div>
+      </div>
+      <div class="footer-copy">
+        <span>© 2026 furpetual. all rights reserved. or whatever.</span>
+        <span>back to top ⬆️</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT FOR INTERACTION -->
+  <script>
+    const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+    const cursor = document.querySelector('.custom-cursor');
+    const cursorDot = document.querySelector('.custom-cursor-dot');
+    const badges = document.querySelectorAll('.floating-badge');
+    const chaosCard = document.querySelector('.chaos-card');
+
+    if (isTouchDevice) {
+      // Hide cursor components on touch screen devices to prevent lag and tap blocking
+      if (cursor) cursor.style.display = 'none';
+      if (cursorDot) cursorDot.style.display = 'none';
+    } else {
+      // 1. Custom Cursor Movement & Hover States
+      if (cursorDot) {
+        cursorDot.innerHTML = '🐾';
+        cursorDot.style.fontSize = '12px';
+        cursorDot.style.display = 'flex';
+        cursorDot.style.alignItems = 'center';
+        cursorDot.style.justifyContent = 'center';
+      }
+
+      document.addEventListener('mousemove', (e) => {
+        if (cursor) {
+          cursor.style.left = e.clientX + 'px';
+          cursor.style.top = e.clientY + 'px';
+        }
+        if (cursorDot) {
+          cursorDot.style.left = e.clientX + 'px';
+          cursorDot.style.top = e.clientY + 'px';
+        }
+      });
+
+      // Detect hovers on elements with data-cursor attribute
+      const interactiveElements = document.querySelectorAll('[data-cursor]');
+      interactiveElements.forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          if (cursor) {
+            cursor.classList.add('hovering');
+            cursor.setAttribute('data-text', el.getAttribute('data-cursor'));
+          }
+        });
+        el.addEventListener('mouseleave', () => {
+          if (cursor) {
+            cursor.classList.remove('hovering');
+            cursor.removeAttribute('data-text');
+          }
+        });
+      });
+
+      // 2. Bento Grid Chaos Card Mouse Interact (3D Tilt)
+      if (chaosCard) {
+        chaosCard.addEventListener('mousemove', (e) => {
+          const rect = chaosCard.getBoundingClientRect();
+          const x = e.clientX - rect.left - (rect.width / 2);
+          const y = e.clientY - rect.top - (rect.height / 2);
+          
+          const rotateY = x / 15;
+          const rotateX = -y / 15;
+          
+          chaosCard.style.transform = `rotate3d(1, 0, 0, ${rotateX}deg) rotate3d(0, 1, 0, ${rotateY}deg) rotate(2deg) scale(1.02)`;
+        });
+
+        chaosCard.style.transformStyle = 'preserve-3d';
+        chaosCard.style.perspective = '1000px';
+
+        chaosCard.addEventListener('mouseleave', () => {
+          chaosCard.style.transform = `rotate(2deg) scale(1)`;
+        });
+      }
+
+      // 3. Simple Parallax / Drift on Mouse Move for Floating Badges
+      document.addEventListener('mousemove', (e) => {
+        const mouseX = e.clientX / window.innerWidth;
+        const mouseY = e.clientY / window.innerHeight;
+        
+        badges.forEach((badge, index) => {
+          const speed = (index + 1) * 15;
+          const driftX = (mouseX - 0.5) * speed;
+          const driftY = (mouseY - 0.5) * speed;
+          
+          badge.style.transform = `translate(${driftX}px, ${driftY}px)`;
+        });
+      });
+    }
+  </script>
+</body>
+</html>
